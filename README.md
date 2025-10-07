@@ -16,10 +16,6 @@ Extracts financial amounts from medical bills/receipts (typed or scanned). Handl
 
 ### Prerequisites
 - Node.js 18+ and npm
-- Optional: For best OCR performance, install system Tesseract for your OS. `tesseract.js` works standalone but native Tesseract may be faster.
-
-Windows (optional native Tesseract):
-- Download installer from `https://github.com/UB-Mannheim/tesseract/wiki` and add it to PATH.
 
 ### Install dependencies
 ```bash
@@ -29,16 +25,9 @@ npm install
 ### Run the server
 ```bash
 npm start
-# or during development with auto-reload
-npm run dev
 ```
 
-- Default port: `3000` (override with `PORT` env var)
-
-Environment example on Windows PowerShell:
-```powershell
-$env:PORT=4000; npm start
-```
+- Default port: `3000` 
 
 ---
 
@@ -135,31 +124,6 @@ Error response example
 
 ---
 
-## Testing with curl
-
-Text JSON
-```bash
-curl -s -X POST http://localhost:3000/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"text":"Total: INR 1200 | Paid: 1000 | Due: 200 | Discount: 10%"}' | jq
-```
-
-Image (JPG/PNG)
-```bash
-curl -s -X POST http://localhost:3000/analyze \
-  -F image=@/absolute/path/to/bill.jpg | jq
-```
-
-Custom port
-```bash
-PORT=4000 npm start
-curl -s -X POST http://localhost:4000/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"text":"Total: INR 1200 | Paid: 1000 | Due: 200"}' | jq
-```
-
----
-
 ## Testing with Postman
 - Method: POST
 - URL: `http://localhost:3000/analyze`
@@ -176,5 +140,14 @@ Option B: Multipart
   - Optional Key: `text` (type: Text) → overrides OCR if provided
 
 Expected success response: same structure as above.
+
+---
+### Postman Test Screenshots
+<img width="1644" height="968" alt="Screenshot 2025-10-07 185224" src="https://github.com/user-attachments/assets/476346f7-fe7a-4ea6-8cbe-1db194b42696" />
+
+<img width="1638" height="709" alt="Screenshot 2025-10-07 185147" src="https://github.com/user-attachments/assets/29ac9a81-c6db-4b7e-abd7-5bedc2005f31" />
+
+
+
 
 
